@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+<section class="card narrow">
+  <h1>Create your account</h1>
+  <%- include('partials/errors') %>
+  <form class="stacked-form" method="POST" action="/sign-up">
+    <label for="username">Username</label>
+    <input id="username" name="username" value="<%= username %>" autocomplete="username"
+           required minlength="3" maxlength="30" pattern="[A-Za-z0-9_.\-]+" aria-describedby="username-hint">
+    <p class="hint" id="username-hint">3 to 30 letters, numbers, dots, dashes or underscores.</p>
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="new-password"
+           required minlength="8" maxlength="72" aria-describedby="password-hint">
+    <p class="hint" id="password-hint">At least 8 characters.</p>
+
+    <label for="confirmPassword">Confirm password</label>
+    <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password"
+           required minlength="8" maxlength="72">
+
+    <button class="button" type="submit">Sign up</button>
+  </form>
+  <p class="switch">Already have an account? <a href="/log-in">Log in</a></p>
+</section>
+<%- include('partials/footer') %>

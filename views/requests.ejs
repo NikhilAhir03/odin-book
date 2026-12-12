@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+<div class="column">
+  <h1>Follow requests</h1>
+  <% if (requests.length === 0) { %>
+    <p class="card empty">No one is waiting for an answer.</p>
+  <% } else { %>
+    <ul class="people">
+      <% requests.forEach((person) => { %>
+        <li class="card person-row">
+          <%- include('partials/avatar', { person }) %>
+          <div class="person-text">
+            <a class="author" href="/users/<%= person.username %>"><%= person.displayName %></a>
+            <span class="muted">@<%= person.username %> wants to follow you</span>
+          </div>
+          <form class="button-row" method="POST" action="/requests/<%= person.username %>">
+            <button class="button small" type="submit" name="action" value="accept">Accept<span class="visually-hidden"> <%= person.displayName %></span></button>
+            <button class="button small secondary" type="submit" name="action" value="decline">Decline<span class="visually-hidden"> <%= person.displayName %></span></button>
+          </form>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

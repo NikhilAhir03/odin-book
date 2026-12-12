@@ -1,0 +1,44 @@
+<article class="card post" id="post-<%= post.id %>">
+  <header class="post-header">
+    <%- include('avatar', { person: post.author }) %>
+    <div class="post-meta">
+      <a class="author" href="/users/<%= post.author.username %>"><%= post.author.displayName %></a>
+      <a class="muted" href="/posts/<%= post.id %>"><time datetime="<%= new Date(post.createdAt).toISOString() %>"><%= formatTime(post.createdAt) %></time></a>
+    </div>
+    <% if (post.authorId === currentUser.id) { %>
+      <form method="POST" action="/posts/<%= post.id %>/delete" onsubmit="return confirm('Delete this post?');">
+        <button class="link-button danger" type="submit">Delete<span class="visually-hidden"> this post</span></button>
+      </form>
+    <% } %>
+  </header>
+  <p class="post-body"><%= post.body %></p>
+  <div class="post-actions">
+    <form method="POST" action="/posts/<%= post.id %>/like">
+      <input type="hidden" name="action" value="<%= post.liked ? 'unlike' : 'like' %>">
+      <button class="button small<%= post.liked ? '' : ' secondary' %>" type="submit" aria-pressed="<%= post.liked %>"><%= post.liked ? 'Liked' : 'Like' %></button>
+    </form>
+    <span class="muted"><%= post.likeCount %> <%= post.likeCount === 1 ? 'like' : 'likes' %></span>
+    <a class="muted" href="/posts/<%= post.id %>"><%= post.commentCount %> <%= post.commentCount === 1 ? 'comment' : 'comments' %></a>
+  </div>
+  <% if (post.comments.length > 0) { %>
+    <% if (post.commentCount > post.comments.length) { %>
+      <p class="more"><a href="/posts/<%= post.id %>">View all <%= post.commentCount %> comments</a></p>
+    <% } %>
+    <ul class="comments">
+      <% post.comments.forEach((comment) => { %>
+        <li>
+          <%- include('avatar', { person: comment.author }) %>
+          <div class="comment">
+            <a class="author" href="/users/<%= comment.author.username %>"><%= comment.author.displayName %></a>
+            <p><%= comment.body %></p>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+  <form class="comment-form" method="POST" action="/posts/<%= post.id %>/comments">
+    <label class="visually-hidden" for="comment-<%= post.id %>">Comment on this post</label>
+    <input id="comment-<%= post.id %>" name="body" maxlength="500" placeholder="Write a comment" required>
+    <button class="button small secondary" type="submit">Comment</button>
+  </form>
+</article>

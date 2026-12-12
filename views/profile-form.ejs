@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+<section class="card narrow">
+  <h1>Your profile</h1>
+  <%- include('partials/errors') %>
+  <div class="picture-row">
+    <%- include('partials/avatar', { person: currentUser, large: true }) %>
+    <p class="muted">Your profile picture is made for you by Gravatar from your username.</p>
+  </div>
+  <form class="stacked-form" method="POST" action="/profile">
+    <label for="displayName">Display name</label>
+    <input id="displayName" name="displayName" value="<%= values.displayName %>" maxlength="40" required>
+
+    <label for="bio">Bio</label>
+    <textarea id="bio" name="bio" rows="3" maxlength="200"><%= values.bio %></textarea>
+
+    <div class="button-row">
+      <button class="button" type="submit">Save profile</button>
+      <a class="button secondary" href="/users/<%= currentUser.username %>">Cancel</a>
+    </div>
+  </form>
+</section>
+<%- include('partials/footer') %>

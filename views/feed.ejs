@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<div class="column">
+  <h1 class="visually-hidden">Home</h1>
+  <form class="card composer" method="POST" action="/posts">
+    <label for="post-body">What's on your mind, <%= currentUser.displayName %>?</label>
+    <textarea id="post-body" name="body" rows="3" maxlength="1000" required></textarea>
+    <button class="button" type="submit">Post</button>
+  </form>
+  <% if (posts.length === 0) { %>
+    <p class="card empty">Your feed is empty. Write your first post, or <a href="/users">find people to follow</a>.</p>
+  <% } %>
+  <% posts.forEach((post) => { %>
+    <%- include('partials/post', { post }) %>
+  <% }) %>
+</div>
+<%- include('partials/footer') %>

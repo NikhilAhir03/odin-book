@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Hearth</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="/">
+        <img src="/favicon.svg" alt="" width="30" height="30">
+        <span>Hearth</span>
+      </a>
+      <% if (locals.currentUser) { %>
+        <nav aria-label="Main">
+          <a href="/">Home</a>
+          <a href="/users">People</a>
+          <a href="/requests">Requests<% if (requestCount > 0) { %> <span class="count"><%= requestCount %></span><% } %></a>
+          <a href="/users/<%= currentUser.username %>">Profile</a>
+          <form method="POST" action="/log-out">
+            <button class="link-button" type="submit">Log out</button>
+          </form>
+        </nav>
+      <% } %>
+    </header>
+    <main>
+      <% if (locals.flash) { %>
+        <p class="flash flash-<%= flash.type %>" role="status"><%= flash.message %></p>
+      <% } %>

@@ -1,0 +1,88 @@
+// Learn more about the Prisma schema: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  username     String    @unique @db.VarChar(30)
+  passwordHash String    @map("password_hash")
+  displayName  String    @map("display_name") @db.VarChar(40)
+  bio          String    @default("") @db.VarChar(200)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  posts        Post[]
+  comments     Comment[]
+  likes        Like[]
+  following    Follow[]  @relation("follower")
+  followers    Follow[]  @relation("following")
+
+  @@map("users")
+}
+
+// A follow request from one user to another. It counts as following once accepted.
+model Follow {
+  follower    User     @relation("follower", fields: [followerId], references: [id], onDelete: Cascade)
+  followerId  Int      @map("follower_id")
+  following   User     @relation("following", fields: [followingId], references: [id], onDelete: Cascade)
+  followingId Int      @map("following_id")
+  accepted    Boolean  @default(false)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@id([followerId, followingId])
+  @@index([followingId, accepted])
+  @@map("follows")
+}
+
+model Post {
+  id        Int       @id @default(autoincrement())
+  body      String    @db.VarChar(1000)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  author    User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId  Int       @map("author_id")
+  comments  Comment[]
+  likes     Like[]
+
+  @@index([authorId])
+  @@map("posts")
+}
+
+model Like {
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int      @map("user_id")
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  postId    Int      @map("post_id")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@id([userId, postId])
+  @@index([postId])
+  @@map("likes")
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  body      String   @db.VarChar(500)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId  Int      @map("author_id")
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  postId    Int      @map("post_id")
+
+  @@index([postId])
+  @@map("comments")
+}
+
+// Used by @quixo3/prisma-session-store to keep login sessions
+model Session {
+  id        String   @id
+  sid       String   @unique
+  data      String
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+
+  @@map("sessions")
+}

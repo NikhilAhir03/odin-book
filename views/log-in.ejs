@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+<section class="welcome">
+  <h1>Hearth</h1>
+  <p class="lead">Share what's on your mind with the people you follow.</p>
+</section>
+<section class="card narrow">
+  <h2>Log in</h2>
+  <% if (locals.error) { %>
+    <div class="form-errors" role="alert"><p><%= error %></p></div>
+  <% } %>
+  <form class="stacked-form" method="POST" action="/log-in">
+    <label for="username">Username</label>
+    <input id="username" name="username" autocomplete="username" required>
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+    <button class="button" type="submit">Log in</button>
+  </form>
+  <form class="guest" method="POST" action="/guest">
+    <p class="muted">Just looking?</p>
+    <button class="button secondary" type="submit">Continue as a guest</button>
+  </form>
+  <p class="switch">New here? <a href="/sign-up">Create an account</a></p>
+</section>
+<%- include('partials/footer') %>

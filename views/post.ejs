@@ -1,0 +1,7 @@
+<%- include('partials/header') %>
+<div class="column">
+  <p class="back"><a href="/">&larr; Home</a></p>
+  <h1 class="visually-hidden">Post by <%= post.author.displayName %></h1>
+  <%- include('partials/post', { post }) %>
+</div>
+<%- include('partials/footer') %>

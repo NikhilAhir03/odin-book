@@ -1,0 +1,11 @@
+<form method="POST" action="/users/<%= person.username %>/follow">
+  <% if (followState === 'following') { %>
+    <input type="hidden" name="action" value="unfollow">
+    <button class="button small secondary" type="submit">Unfollow<span class="visually-hidden"> <%= person.displayName %></span></button>
+  <% } else if (followState === 'requested') { %>
+    <input type="hidden" name="action" value="unfollow">
+    <button class="button small secondary" type="submit">Cancel request<span class="visually-hidden"> to <%= person.displayName %></span></button>
+  <% } else { %>
+    <button class="button small" type="submit">Follow<span class="visually-hidden"> <%= person.displayName %></span></button>
+  <% } %>
+</form>

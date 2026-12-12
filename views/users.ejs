@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+<div class="column">
+  <h1>People</h1>
+  <% if (users.length === 0) { %>
+    <p class="card empty">Nobody else has joined yet.</p>
+  <% } else { %>
+    <ul class="people">
+      <% users.forEach((person) => { %>
+        <li class="card person-row">
+          <%- include('partials/avatar', { person }) %>
+          <div class="person-text">
+            <a class="author" href="/users/<%= person.username %>"><%= person.displayName %></a>
+            <span class="muted">@<%= person.username %><% if (person.followState) { %> &middot; <%= person.followState === 'following' ? 'Following' : 'Requested' %><% } %></span>
+          </div>
+          <%- include('partials/follow-button', { person, followState: person.followState }) %>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

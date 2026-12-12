@@ -1,0 +1,60 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: hearth_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/hearth_test
+      SESSION_SECRET: secret-for-tests-only
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install packages
+        run: npm install
+
+      - name: Generate the Prisma client
+        run: npx prisma generate
+
+      - name: Apply the migrations
+        run: npx prisma migrate deploy
+
+      - name: Check that the migrations match the schema
+        run: npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script --exit-code
+
+      - name: Run the tests
+        run: npm test
+
+      - name: Check that the seed script works
+        run: |
+          npx prisma migrate reset --force
+          npm run seed
+          npm run seed
+
+      - name: Show the SQL Prisma generates for the schema
+        if: failure()
+        run: npx prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script

@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+<div class="column">
+  <section class="card profile">
+    <%- include('partials/avatar', { person: user, large: true }) %>
+    <div class="profile-text">
+      <h1><%= user.displayName %></h1>
+      <p class="muted">@<%= user.username %> &middot; Joined <%= formatTime(user.createdAt) %></p>
+      <% if (user.bio) { %>
+        <p class="bio"><%= user.bio %></p>
+      <% } %>
+      <ul class="stats">
+        <li><strong><%= counts.posts %></strong> <%= counts.posts === 1 ? 'post' : 'posts' %></li>
+        <li><strong><%= counts.followers %></strong> <%= counts.followers === 1 ? 'follower' : 'followers' %></li>
+        <li><strong><%= counts.following %></strong> following</li>
+      </ul>
+      <% if (isMe) { %>
+        <a class="button small secondary" href="/profile">Edit profile</a>
+      <% } else { %>
+        <%- include('partials/follow-button', { person: user, followState }) %>
+      <% } %>
+    </div>
+  </section>
+  <h2>Posts</h2>
+  <% if (posts.length === 0) { %>
+    <p class="card empty"><%= isMe ? "You haven't posted anything yet." : `${user.displayName} hasn't posted anything yet.` %></p>
+  <% } %>
+  <% posts.forEach((post) => { %>
+    <%- include('partials/post', { post }) %>
+  <% }) %>
+</div>
+<%- include('partials/footer') %>
